@@ -30,7 +30,6 @@ export const getDocument = (req: Request, res: Response) => {
 };
 
 export const deleteDocument = (req: Request, res: Response) => {
-  const { id } = req.params;
 
   res.status(204).json({
     success: true,
@@ -40,7 +39,6 @@ export const deleteDocument = (req: Request, res: Response) => {
 };
 
 export const ingestDocument = (req: Request, res: Response) => {
-  const { id } = req.params;
 
   res.status(200).json({
     success: true,
