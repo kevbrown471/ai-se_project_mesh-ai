@@ -40,11 +40,10 @@ export const createChat = (req: Request, res: Response) => {
 };
 
 export const deleteChat = (req: Request, res: Response) => {
-  const { id } = req.params;
 
-  res.status(200).json({
+  res.status(204).json({
     success: true,
-    data: { message: `Chat ${id} deleted` },
+    data: null,
     error: null
   });
 };
