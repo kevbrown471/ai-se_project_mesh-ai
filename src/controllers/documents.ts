@@ -31,11 +31,8 @@ export const getDocument = (req: Request, res: Response) => {
 
 export const deleteDocument = (req: Request, res: Response) => {
 
-  res.status(204).json({
-    success: true,
-    data: null,
-    error: null
-  });
+    res.sendStatus(204);
+    
 };
 
 export const ingestDocument = (req: Request, res: Response) => {

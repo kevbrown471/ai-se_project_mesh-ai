@@ -41,11 +41,7 @@ export const createChat = (req: Request, res: Response) => {
 
 export const deleteChat = (req: Request, res: Response) => {
 
-  res.status(204).json({
-    success: true,
-    data: null,
-    error: null
-  });
+  res.sendStatus(204);
 };
 
 export const addMessage = (req: Request, res: Response) => {
