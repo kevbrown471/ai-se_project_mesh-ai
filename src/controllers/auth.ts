@@ -1,4 +1,5 @@
-import type { Request, Response } from 'express';
+import type { Request, Response, RequestHandler } from 'express';
+
 
 export const getCurrentUser = (req: Request, res: Response) => {
   res.status(200).json({
@@ -14,7 +15,6 @@ export const getCurrentUser = (req: Request, res: Response) => {
   });
 };
 
-import type { RequestHandler } from 'express';
 
 export const registerUser: RequestHandler = (req, res) => {
   // In Part 1 this is only a stub — no real DB logic yet

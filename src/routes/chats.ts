@@ -1,67 +1,25 @@
 import { Router } from 'express';
+import { createChat, listChats, getChat, updateChat, deleteChat, addMessage} from '../controllers/chats.js';
 
 const router = Router();
 
 // POST /chats — create a new chat
-router.post('/', (req, res) => {
-  res.status(201).json({
-    success: true,
-    data: { message: 'Chat created' },
-    error: null
-  });
-});
+router.post('/', createChat);
 
 // GET /chats — list all chats
-router.get('/', (req, res) => {
-  res.status(200).json({
-    success: true,
-    data: { chats: [] },
-    error: null
-  });
-});
+router.get('/', listChats);
 
 // GET /chats/:id — get a single chat
-router.get('/:id', (req, res) => {
-  const { id } = req.params;
-
-  res.status(200).json({
-    success: true,
-    data: { chat: { id } },
-    error: null
-  });
-});
+router.get('/:id', getChat);
 
 // PATCH /chats/:id — update a chat
-router.patch('/:id', (req, res) => {
-  const { id } = req.params;
-
-  res.status(200).json({
-    success: true,
-    data: { message: `Chat ${id} updated` },
-    error: null
-  });
-});
+router.patch('/:id', updateChat);
+  
 
 // DELETE /chats/:id — delete a chat
-router.delete('/:id', (req, res) => {
-  const { id } = req.params;
-
-  res.status(200).json({
-    success: true,
-    data: { message: `Chat ${id} deleted` },
-    error: null
-  });
-});
+router.delete('/:id', deleteChat);
 
 // POST /chats/:id/messages — add a message to a chat
-router.post('/:id/messages', (req, res) => {
-  const { id } = req.params;
-
-  res.status(201).json({
-    success: true,
-    data: { message: `Message added to chat ${id}` },
-    error: null
-  });
-});
+router.post('/:id/messages', addMessage);
 
 export default router;
